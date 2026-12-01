@@ -10,9 +10,13 @@ class StudentsController extends Controller
     /**
      * Display a listing of the resource.
      */
+    
     public function index()
     {
-        //
+         
+        $data['students'] = Students::all();
+        $data['title'] = "Student List";
+        return view('students.index');
     }
 
     /**
@@ -20,7 +24,7 @@ class StudentsController extends Controller
      */
     public function create()
     {
-        //
+        return view('students.studentsadd');
     }
 
     /**
