@@ -38,12 +38,15 @@
                   </div>
                   <div class="card-body">
                     
-                    <form method="post" action="{{ route('products.store') }}">
+                    <form method="post" action="{{ route('products.store') }}" enctype="multipart/form-data">
                       @csrf
                       
                       <div class="mb-3">
                         <label class="form-label" for="defaultname">Product Name</label>
                         <input type="text" name="name" class="form-control" id="defaultname" required />
+                        @error('name')
+                            <div class="alert alert-danger">{{ $message }}</div>
+                        @enderror
                       </div>
                       <div class="mb-3">
                         <label class="form-label" for="defaultUrl">Product Descripition</label>
@@ -56,6 +59,10 @@
                       <div class="mb-3">
                         <label class="form-label" for="defaultname">Product Quntitay</label>
                         <input type="number" name="quantity" class="form-control" id="defaultname" required />
+                      </div>
+                      <div class="mb-3">
+                        <label class="form-label" for="defaultname">Product Feature Photo</label>
+                        <input type="file" name="feature_photo" class="form-control" id="defaultname" />
                       </div>
                       <button class="btn btn-success" type="submit">
                         Submit

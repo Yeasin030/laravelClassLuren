@@ -36,10 +36,15 @@
                 <!--begin::Card-->
                 <div class="card mb-4">
                   <!--begin::Card Header-->
+                  @session('success')
+                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                      {{ session('success') }}
+                    </div>
+                  @endsession 
                   <div class="card-header">
                     <div class="row g-2 align-items-center">
                       <div class="col-12 col-md-4">
-                        <h3 class="card-title">User Directory</h3>
+                        <h3 class="card-title">Preroduct List</h3>
                       </div>
                       <div class="col-12 col-md-8">
                         <div class="d-flex flex-wrap justify-content-md-end gap-2">
@@ -102,7 +107,7 @@
                             </td>
                             <td>{{ $pro['name'] }}</td>
                             <td>
-                              <span class="badge text-bg-danger"> {{ $pro['quantity'] }} </span>
+                              <span class="badge text-bg-info"> {{ $pro['quantity'] }} </span>
                             </td>
                             <td>
                               <span class="badge text-bg-success">{{ $pro['price'] }}</span>
@@ -110,22 +115,26 @@
                             
                             <td class="text-end">
                               <div class="btn-group btn-group-sm">
-                                <button
-                                  type="button"
+                                <form action="{{ route('products.destroy', $pro['id']) }}" method="post">
+                                
+                                  @csrf
+                                  @method('DELETE')
+                                <a
+                                  href="{{ route('products.edit', $pro['id']) }}"
                                   class="btn btn-outline-secondary"
                                   aria-label="Edit Alexander Pierce"
                                 >
-                                  <i class="bi bi-pencil" aria-hidden="true"> </i>
-                                </button>
+                                  <i class="bi bi-pencil"> </i>
+                                </a>
+
                                 <button
-                                  type="button"
+                                  type="submit"
                                   class="btn btn-outline-danger"
-                                  data-bs-toggle="modal"
-                                  data-bs-target="#modal-delete-user"
-                                  aria-label="Delete Alexander Pierce"
+
                                 >
                                   <i class="bi bi-trash" aria-hidden="true"> </i>
                                 </button>
+                                </form>
                               </div>
                             </td>
                           </tr>

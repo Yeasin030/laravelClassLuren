@@ -30,23 +30,26 @@ class ProductController extends Controller
     public function store(Request $request)
     {
         
-        //dd($request);
+       
         $request->validate(
             [
                 'name'=> 'max:255',
                 'description'=> 'max:255',
                 'price'=> 'required|numeric|min:0',
-                'quantity'=> 'required|integer|min:0'
+                'quantity'=> 'required|integer|min:0',
+                'feature_photo'=> 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048'
             ]
         );
         $data =[
             'name'=>$request->name,
             'description'=>$request->description,
             'price'=>$request->price,
-            'quantity'=>$request->quantity
+            'quantity'=>$request->quantity,
+            'feature_photo'=>$request->file('feature_photo')
         ];
+        dd($data);
         Product::create($data);
-        return redirect()->route('products.index');
+        return redirect()->route('products.index')->with('success', 'Product created successfully.');
     }
 
     /**
@@ -78,6 +81,9 @@ class ProductController extends Controller
      */
     public function destroy(Product $product)
     {
-        //
+        //dd($product);
+        $product->delete();
+        return redirect()->route('products.index')->with('success', 'Product deleted successfully.');
+        
     }
 }

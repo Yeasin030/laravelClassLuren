@@ -17,6 +17,7 @@ return new class extends Migration
             $table->text('description')->nullable();
             $table->decimal('price', 10, 2);
             $table->integer('quantity')->default(0);
+            $table->string('feature_photo',150);
             $table->timestamps();
         });
     }
