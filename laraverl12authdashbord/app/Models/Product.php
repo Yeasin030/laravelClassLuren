@@ -13,5 +13,6 @@ class Product extends Model
         'price',
         'feature_photo',
         'quantity',
+        'category_id',
     ];
 }

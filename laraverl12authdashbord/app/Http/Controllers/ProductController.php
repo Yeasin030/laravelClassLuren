@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Categroy;
 use App\Models\Product;
 use Illuminate\Http\Request;
+
 
 class ProductController extends Controller
 {
@@ -20,8 +22,10 @@ class ProductController extends Controller
      * Show the form for creating a new resource.
      */
     public function create()
+
     {
-        return view('backend.products.create');
+        $categories = Categroy::all();
+        return view('backend.products.create', compact('categories'));
     }
 
     /**
@@ -29,27 +33,34 @@ class ProductController extends Controller
      */
     public function store(Request $request)
     {
-        
-       
+        $Product = new Product;
+
         $request->validate(
             [
-                'name'=> 'max:255',
-                'description'=> 'max:255',
-                'price'=> 'required|numeric|min:0',
-                'quantity'=> 'required|integer|min:0',
-                'feature_photo'=> 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048'
+                'name' => 'max:255',
+                'description' => 'max:255',
+                'price' => 'required|numeric|min:0',
+                'quantity' => 'required|integer|min:0',
+                'category' => 'required|integer|exists:categroys,id',
+                'feature_photo' => 'image|mimes:jpeg,png,jpg|max:2048 ',
             ]
         );
-        $data =[
-            'name'=>$request->name,
-            'description'=>$request->description,
-            'price'=>$request->price,
-            'quantity'=>$request->quantity,
-            'feature_photo'=>$request->file('feature_photo')
-        ];
-        dd($data);
-        Product::create($data);
-        return redirect()->route('products.index')->with('success', 'Product created successfully.');
+       
+        $imageName = 'PR' . time() . '.' . $request->feature_photo->extension();
+        //upload photo
+        $request->file('feature_photo')->move(public_path('backend/feature_photo'), $imageName);
+
+        $Product->name = $request->name;
+        $Product->Description = $request->details;
+        $Product->price = $request->price;
+        $Product->Quantity = $request->quantity;
+        $Product->category_id= $request->category;
+        $Product->feature_photo = 'backend/feature_photo/' . $imageName;
+
+        // dd($Product);
+
+        $Product->save();
+        return redirect("/products")->with('success', 'new product addes successfully');
     }
 
     /**
@@ -57,16 +68,13 @@ class ProductController extends Controller
      */
     public function show(Product $product)
     {
-        //
+        return view('backend.products.show', compact('product'));
     }
 
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Product $product)
-    {
-        
-    }
+    public function edit(Product $product) {}
 
     /**
      * Update the specified resource in storage.
@@ -84,6 +92,5 @@ class ProductController extends Controller
         //dd($product);
         $product->delete();
         return redirect()->route('products.index')->with('success', 'Product deleted successfully.');
-        
     }
 }

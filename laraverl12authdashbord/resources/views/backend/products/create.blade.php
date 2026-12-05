@@ -41,10 +41,25 @@
                     <form method="post" action="{{ route('products.store') }}" enctype="multipart/form-data">
                       @csrf
                       
+                     
                       <div class="mb-3">
                         <label class="form-label" for="defaultname">Product Name</label>
                         <input type="text" name="name" class="form-control" id="defaultname" required />
                         @error('name')
+                            <div class="alert alert-danger">{{ $message }}</div>
+                        @enderror
+                      </div>
+                       <div class="mb-3">
+                        <label class="form-label" for="defaultname">Product Category</label>
+                        <select name="category" class="form-control" id="defaultname" required>
+                          <option value="" selected disabled>Select a category</option>
+                          @foreach ($categories as $category)
+                          <option value="{{ $category['id'] }}">{{ $category['cat_name'] }}</option>
+                          @endforeach
+
+                          
+                        </select>
+                        @error('category')
                             <div class="alert alert-danger">{{ $message }}</div>
                         @enderror
                       </div>
