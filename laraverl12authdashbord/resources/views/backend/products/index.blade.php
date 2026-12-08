@@ -110,6 +110,7 @@
                             <td><a href="{{ route('products.show', $pro['id']) }}"><img class="img img-thumbnail rounded-xl" width="60"
                             src="{{ $pro['feature_photo'] }}" /></a></td>
                             <td>{{ $pro['name'] }}</td>
+                            <td>{{ $pro['cat_name'] }}</td>
                             
                             <td>
                               <span class="badge text-bg-info"> {{ $pro['quantity'] }} </span>
