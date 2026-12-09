@@ -2,13 +2,17 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Student;
 use Illuminate\Http\Request;
+
 
 class frontend extends Controller
 {
     public function home()
     {
-        return inertia('Home');
+        $data['students'] = Student::all();
+        $data['title'] = 'Home page';
+        return inertia('Home', $data);
     }
     public function about()
     {
