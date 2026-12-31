@@ -3,7 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Models\Categroy;
+use App\Models\Product;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+
+
 
 class CategroyController extends Controller
 {
@@ -12,7 +16,7 @@ class CategroyController extends Controller
      */
     public function index()
     {
-        //
+         
     }
 
     /**

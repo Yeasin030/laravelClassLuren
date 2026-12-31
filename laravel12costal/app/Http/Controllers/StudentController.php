@@ -36,8 +36,7 @@ class StudentController extends Controller
             'name' => $request['name'],
             'email' => $request['email'],
             'phone' => $request['phone'],
-
-        ]);
+            ]);
 
         return redirect('/')->with('success' , 'Student added succesfully');
     }

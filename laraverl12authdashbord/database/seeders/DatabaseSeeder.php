@@ -3,10 +3,12 @@
 namespace Database\Seeders;
 
 use App\Models\Categroy;
+use App\Models\Product;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
+
 
 class DatabaseSeeder extends Seeder
 {
@@ -31,5 +33,7 @@ class DatabaseSeeder extends Seeder
             'password' => Hash::make('arafat030'),
 
         ]);
+        Categroy::factory(30)->create();
+        Product::factory(200)->create();
     }
 }
